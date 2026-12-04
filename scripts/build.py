@@ -52,7 +52,10 @@ def build():
     if output.exists():
         shutil.rmtree(output)
     (output / 'img').mkdir(parents=True)
-    for name in ('index.html', 'styles.css', 'app.js', 'review.js', 'pages.json'):
+    # Keep internal review copy in source only.
+    html = (ROOT / 'index.html').read_text(encoding='utf-8')
+    (output / 'index.html').write_text(re.sub(r'<!-- internal-review\b.*?-->', '', html, flags=re.DOTALL), encoding='utf-8')
+    for name in ('styles.css', 'app.js', 'pages.json'):
         shutil.copy2(ROOT / name, output / name)
     shutil.copytree(ROOT / 'vendor', output / 'vendor')
     for page in pages:

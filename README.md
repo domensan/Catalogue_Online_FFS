@@ -60,7 +60,9 @@ Los botones tienen etiquetas accesibles, el contador anuncia la página actual y
 
 [StPageFlip 2.0.7](https://github.com/Nodlik/StPageFlip), distribuida localmente en `vendor/page-flip.browser.js`, sin dependencias ni CDN en tiempo de ejecución. Licencia MIT incluida en `vendor/StPageFlip-LICENSE`.
 
-## Comentarios compartidos en Google Sheets
+## Comentarios compartidos en Google Sheets (desactivados)
+
+El catálogo público abre en la portada. La introducción y los controles de revisión están comentados en `index.html`, y su inicialización en `app.js`. El generador omite esos bloques de HTML y `review.js`. Para reactivar la revisión, recuperar los bloques comentados, sustituir los controles de navegación del catálogo por los comentados y volver a incluir `review.js` en el generador. Las instrucciones siguientes corresponden al modo de revisión.
 
 Pulsa **Review mode**, espera que carguen los comentarios y selecciona un punto de la página. Escribe tu nombre y comentario, y pulsa **Save**. El visor confirma el guardado solo cuando Apps Script responde correctamente. **Refresh comments** recupera las notas de otros revisores. No hay actualización en tiempo real.
 

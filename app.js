@@ -1,5 +1,5 @@
 (async () => {
-  const intro = document.querySelector('#catalog-intro');
+  // const intro = document.querySelector('#catalog-intro');
   const book = document.querySelector('#book');
   const viewer = document.querySelector('#viewer');
   const message = document.querySelector('#message');
@@ -55,11 +55,11 @@
       const height = viewer.clientHeight;
       const portrait = width < 700;
       const pageWidth = Math.min(width / (portrait ? 1 : 2), height * ratio);
-      document.querySelector('main').classList.toggle('portrait-layout', portrait);
-      intro.style.setProperty('--intro-left', `${viewer.offsetLeft + (width - pageWidth * 2) / 2}px`);
-      intro.style.setProperty('--intro-top', `${viewer.offsetTop + (height - pageWidth / ratio) / 2}px`);
-      intro.style.setProperty('--intro-width', `${pageWidth}px`);
-      intro.style.setProperty('--intro-height', `${pageWidth / ratio}px`);
+      // document.querySelector('main').classList.toggle('portrait-layout', portrait);
+      // intro.style.setProperty('--intro-left', `${viewer.offsetLeft + (width - pageWidth * 2) / 2}px`);
+      // intro.style.setProperty('--intro-top', `${viewer.offsetTop + (height - pageWidth / ratio) / 2}px`);
+      // intro.style.setProperty('--intro-width', `${pageWidth}px`);
+      // intro.style.setProperty('--intro-height', `${pageWidth / ratio}px`);
       book.style.minWidth = '0';
       book.style.width = `${pageWidth * (portrait ? 1 : 2)}px`;
       book.style.height = `${pageWidth / ratio}px`;
@@ -75,14 +75,14 @@
     });
     function update() {
       const index = flip.getCurrentPageIndex();
-      intro.hidden = index !== 0;
+      // intro.hidden = index !== 0;
       preload(index);
       counter.textContent = `Page ${index + 1} of ${pages.length}`;
       first.disabled = previous.disabled = index === 0;
       const lastVisible = index + (flip.getOrientation() === 'landscape' && index > 0 ? 1 : 0);
       next.disabled = lastVisible >= pages.length - 1;
     }
-    flip.on('changeState', event => { intro.style.visibility = event.data === 'read' ? '' : 'hidden'; });
+    // flip.on('changeState', event => { intro.style.visibility = event.data === 'read' ? '' : 'hidden'; });
     flip.on('init', update);
     flip.on('flip', update);
     flip.on('changeOrientation', update);
@@ -94,13 +94,16 @@
       flip.getPage(index).setDrawingDensity('soft');
     }
     message.hidden = true;
-    const review = setupReview({ flip, pages, viewer, book });
-    previous.addEventListener('click', () => review.active() ? flip.turnToPrevPage() : flip.flipPrev());
-    next.addEventListener('click', () => review.active() ? flip.turnToNextPage() : flip.flipNext());
+    // const review = setupReview({ flip, pages, viewer, book });
+    // previous.addEventListener('click', () => review.active() ? flip.turnToPrevPage() : flip.flipPrev());
+    previous.addEventListener('click', () => flip.flipPrev());
+    // next.addEventListener('click', () => review.active() ? flip.turnToNextPage() : flip.flipNext());
+    next.addEventListener('click', () => flip.flipNext());
     // A single animated turn straight to the cover, however far in the reader is.
-    first.addEventListener('click', () => review.active() ? flip.turnToPage(0) : flip.flip(0));
+    // first.addEventListener('click', () => review.active() ? flip.turnToPage(0) : flip.flip(0));
+    first.addEventListener('click', () => flip.flip(0));
     document.addEventListener('keydown', event => {
-      if (document.querySelector('dialog[open]')) return;
+      // if (document.querySelector('dialog[open]')) return;
       if (event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
